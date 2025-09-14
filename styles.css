@@ -433,7 +433,7 @@ body {
   position: absolute;
   inset: 0;
   background:
-    url('20250909_1401_Robot Overlooking Rail_remix_01k4qt2r84fdbs1e28fyab0b8z.png') center/cover no-repeat;
+    linear-gradient(135deg, rgba(110,231,255,.08), rgba(255,235,153,.06));
   opacity: .22;
   mix-blend-mode: screen;
   filter: saturate(120%) contrast(105%) blur(0.3px);
