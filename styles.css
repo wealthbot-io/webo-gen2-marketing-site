@@ -193,6 +193,31 @@ body {
   margin: 0 0 24px 0;
 }
 
+.hero-quote {
+  margin-top: 40px; /* push quote further below buttons */
+  background: linear-gradient(180deg, rgba(15,21,48,.85), rgba(15,21,48,.65));
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.hero-quote blockquote {
+  margin: 0 0 8px 0;
+  font-size: 18px; /* normal section text size */
+  font-weight: 500;
+}
+.hero-quote .quote-author {
+  font-size: 14px;
+  color: var(--accent-2);
+  margin: 6px 35px 6px 0;
+  text-align: right;
+  display: block;
+}
+.hero-quote .quote-context {
+  font-size: 16px; /* regular section text */
+  color: var(--muted);
+  font-style: normal; /* ensure normal styling */
+}
+
 .hero-cta { display: flex; gap: 12px; margin-bottom: 16px; }
 .hero-points { display: flex; gap: 16px; padding: 0; margin: 0; list-style: none; color: var(--muted); }
 .hero-points li { padding: 6px 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; }
@@ -247,8 +272,7 @@ body {
 .footer-float {
   position: absolute;
   left: clamp(10px, 8vw, 80px);  /* Changed from right to left */
-  transform: translateY(-240px);  /* Moved down by 20px (from -260px to -240px) */
-  top: 0;  /* Align to top of footer instead of bottom */
+  top: -240px;  /* Moved down by 10px (from -250px) */
   width: min(420px, 35vw);  /* Slightly smaller */
   pointer-events: none;
   z-index: 5;
@@ -452,6 +476,40 @@ body {
   box-shadow: 0 10px 30px var(--shadow);
 }
 
+/* Subtle large background quotes */
+.insight-quote-bg {
+  position: relative;
+  overflow: hidden;
+}
+.insight-quote-bg::before,
+.insight-quote-bg::after {
+  position: absolute;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 180px;
+  line-height: 1;
+  color: rgba(255,255,255,0.15); /* more visible */
+  pointer-events: none;
+  display: block; /* Force display */
+  z-index: 0; /* Ensure it's behind text */
+}
+.insight-quote-bg::before {
+  content: '"'; /* opening quote */
+  top: 10px;
+  left: 6px;
+}
+.insight-quote-bg::after  {
+  content: '"'; /* closing quote */
+  top: 10px;
+  right: 12px;
+}
+
+/* Adjust spacing for inserted context card */
+.insights .quote-context {
+  font-size: 16px;
+  color: var(--muted);
+  font-style: normal;
+}
+
 .mini-chart {
   margin-top: 16px;
   height: 240px;  /* Increased by 100px from 140px */
@@ -621,6 +679,8 @@ body {
   background: rgba(8,8,22,.7);
   backdrop-filter: blur(8px);
   padding-top: 80px; /* Extra space for the bot */
+  min-height: 200px; /* Consistent minimum height */
+  position: relative;
 }
 .footer-grid {
   display: flex;
@@ -629,7 +689,7 @@ body {
   padding: 12px 24px;
 }
 .footer-grid > nav { order: 1; flex: 0 1 auto; text-align: left; }
-.footer-links { display: flex; gap: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .footer-links a { padding: 8px 12px; }
 .footer-grid > .legal {
   order: 2;
@@ -647,7 +707,7 @@ body {
   height: auto;  /* Maintain aspect ratio */
   opacity: 0.9;
 }
-.footer-links { list-style: none; padding: 0; margin: 0; display: flex; gap: 14px; }
+.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--text); }
 .legal { margin: 0; text-align: right; color: var(--muted); }
@@ -691,7 +751,7 @@ body {
 @media (max-width: 1024px) {
   .footer-float {
     width: min(320px, 40vw);
-    transform: translateY(-200px);  /* Adjusted for better alignment on tablets */
+    /* Keep same vertical position as desktop since footer height is now stable */
   }
 }
 
@@ -701,13 +761,28 @@ body {
   .nav-list .nav-link { font-size: 18px; padding: 10px 14px; }
   .nav-list.is-open { display: flex; }
   .hero-grid { grid-template-columns: 1fr; }
-  .insights-grid { grid-template-columns: 1fr; }
-  .insights-mascot-float { text-align: center; }
+  .insights-grid {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Reorder on mobile: content first, then mascot */
+  .insights-mascot-float {
+    text-align: center;
+    order: 2;  /* Move mascot after content on mobile */
+  }
+  .insights-content {
+    order: 1;  /* Content comes first on mobile */
+  }
   .insights-mascot-float img { width: min(300px, 80%); margin: 0 auto; mix-blend-mode: normal; }
   .footer-grid { flex-direction: column; text-align: center; gap: 12px; }
   .footer-brand { margin-left: 0; }
   .legal { text-align: center; }
-  .footer-float { display: block; width: min(260px, 60vw); left: 12px; transform: translateY(-180px); }
+  .footer-float {
+    width: min(260px, 60vw);
+    left: 12px;
+    top: -140px;  /* Adjusted for mobile with stable footer */
+  }
   .section { padding: 80px 0; }
   /* Mobile Safari fix: background-attachment: fixed can break rendering */
   body { background-attachment: scroll; }
@@ -721,5 +796,6 @@ body {
   /* Double visual size without affecting layout */
   .hero-mascot { transform: scale(1.9); transform-origin: center; }
 }
+
 
 
