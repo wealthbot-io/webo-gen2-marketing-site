@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction D, Signal Field</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b1d3a}a:hover{color:#b25a00}
+a:focus-visible{outline:2px solid #ffa51f;outline-offset:3px}
+@keyframes bobA{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(-1deg)}}
+@keyframes bobB{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(12px) rotate(2deg)}}
+@keyframes bobC{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fa{animation:bobA 9s ease-in-out infinite}.fb{animation:bobB 11s ease-in-out infinite}.fc{animation:bobC 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.fa,.fb,.fc{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #0d1027; background: #ffffff">
+<div style="padding: 16px 16px 0">
+<section id="top" style="position: relative; min-height: 780px; border-radius: 28px; overflow: hidden; background: #0a1730">
+<dc-import name="Field" dc-props="{{field}}" style="position: absolute; inset: 0" hint-size="100%,100%"></dc-import>
+<header style="position: relative; margin: 20px auto 0; width: min(1080px, calc(100% - 32px)); box-sizing: border-box; background: rgba(255, 255, 255, 0.96); border-radius: 999px; padding: 10px 10px 10px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6)">
+<a href="#top" style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none">wealthbot</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; align-items: center">
+<a href="#platform" style="text-decoration: none">Platform</a>
+<a href="#firms" style="text-decoration: none">For firms</a>
+<a href="#custody" style="text-decoration: none">Custody</a>
+<a href="#company" style="text-decoration: none">Company</a>
+<a href="https://demo.wealthbot.io" style="color: #0a1730; background: #ffa51f; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 700">Open the live demo</a>
+</nav>
+</header>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 88px 32px 300px; pointer-events: none">
+<h1 style="margin: 0; max-width: 860px; font-weight: 800; font-size: clamp(46px, 7vw, 104px); line-height: 0.94; letter-spacing: -0.045em; color: #ffffff">Run the whole firm on the custodian you chose.</h1>
+<p style="margin: 28px 0 0; max-width: 520px; font-size: 20px; line-height: 1.5; color: #dfe5ff">One platform for onboarding, identity verification, risk profiling and portfolio management, built for boutique RIAs and breakaway advisors.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; pointer-events: auto">
+<a href="https://demo.wealthbot.io" style="color: #0a1730; background: #ffa51f; padding: 16px 28px; border-radius: 999px; text-decoration: none; font-size: 17px; font-weight: 700">Open the live demo</a>
+<a href="#contact" style="color: #ffffff; font-size: 17px; font-weight: 600">Book a 45-minute walkthrough</a>
+</div>
+</div>
+</section>
+</div>
+<div style="position: relative; max-width: 1200px; margin: -230px auto 0; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: flex-end; pointer-events: none">
+<div class="fc" style="flex: 0 1 260px; background: #ffa51f; color: #0a1730; border-radius: 20px; padding: 22px; box-shadow: 0 40px 70px -30px rgba(10, 23, 48, 0.55)">
+<div style="font-size: 15px; font-weight: 600">Drift check</div>
+<div style="margin-top: 26px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">3 households</div>
+<div style="margin-top: 6px; font-size: 15px">outside tolerance, ready to rebalance</div>
+</div>
+<div class="fa" style="flex: 0 1 380px; background: #ffffff; border-radius: 20px; padding: 26px; box-shadow: 0 50px 90px -30px rgba(10, 23, 48, 0.55)">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 14px">
+<div style="font-size: 18px; font-weight: 700">New household onboarding</div>
+<div style="font-size: 13px; color: #4a5578">Illustration</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e6eaf5; font-size: 15px"><span>Identity verified through Plaid</span><span style="font-weight: 700; color: #0b5f7a">Done</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e6eaf5; font-size: 15px"><span>Risk questionnaire</span><span style="font-weight: 700; color: #0b5f7a">Done</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e6eaf5; font-size: 15px"><span>Accounts opened at custodian</span><span style="font-weight: 700; color: #8a4a00">In review</span></div>
+</div>
+<div class="fb" style="flex: 0 1 280px; background: #0b1d3a; color: #e6ebff; border-radius: 20px; padding: 24px; box-shadow: 0 50px 90px -30px rgba(10, 23, 48, 0.7); border: 1px solid rgba(255, 255, 255, 0.14)">
+<div style="font-size: 15px; font-weight: 600">Risk profile</div>
+<div style="margin-top: 18px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Moderate growth</div>
+<div style="margin-top: 16px; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.14)"><div style="width: 62%; height: 8px; border-radius: 8px; background: #ffa51f"></div></div>
+<div style="margin-top: 10px; font-size: 14px; color: #b7c0e6">Grable and Lytton scale</div>
+</div>
+</div>
+<main>
+<section id="platform" style="max-width: 1200px; margin: 0 auto; padding: 110px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<h2 style="margin: 0; flex: 1 1 380px; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a">Quiet technology under a human relationship.</h2>
+<div style="flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 48px">
+<div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Onboarding and identity</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Clients open accounts online with identity checks through Plaid. Adopt it on its own before anything else.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Client profiling</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Risk questionnaires on the Grable and Lytton scale, with overrides for each account's goal.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Portfolio management</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Versioned model templates, rebalancing triggers you set, and reporting across every account.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Your custodian</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Keep the custodian you already work with. Nothing here asks you to move assets.</p></div>
+</div>
+</section>
+</main>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 32px; border-top: 1px solid #e6eaf5; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 15px; color: #3b4566">
+<span>© Wealthbot Corp, Miami, Florida</span>
+<a href="mailto:hi@wealthbot.io">hi@wealthbot.io</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","min":0,"max":3,"step":0.01,"default":1,"section":"Motion"},"density":{"editor":"range","min":4,"max":16,"step":0.5,"default":9,"section":"Look"},"amber":{"editor":"color","default":"#ffa51f","section":"Color"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props;
+return { field: { look: 'Pixels', speed: p.speed ?? 1, density: p.density ?? 9, amber: p.amber ?? '#ffa51f' } };
+}
+}
+</script>
+</body>
+</html>

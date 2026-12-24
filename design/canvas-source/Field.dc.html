@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal field shader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: absolute; inset: 0; overflow: hidden; background: #0a1730">
+<canvas ref="{{view}}" role="img" aria-label="A field of moving points and waves in navy and amber" style="display: block; width: 100%; height: 100%; touch-action: pan-y"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["Pixels","Waves","Neurons"],"default":"Pixels","section":"Look"},"density":{"editor":"range","min":4,"max":16,"step":0.5,"default":9,"section":"Look"},"speed":{"editor":"range","min":0,"max":3,"step":0.01,"default":1,"section":"Motion"},"deep":{"editor":"color","default":"#0a1730","section":"Color"},"mid":{"editor":"color","default":"#1d3f78","section":"Color"},"amber":{"editor":"color","default":"#ffa51f","section":"Color"},"cool":{"editor":"color","default":"#6ee7ff","section":"Color"},"seed":{"editor":"range","min":0,"max":9,"step":1,"default":0,"section":"Look"},"calm":{"editor":"range","min":0,"max":1,"step":0.01,"default":0,"section":"Look"},"pull":{"editor":"range","min":0,"max":1,"step":0.01,"default":0.7,"section":"Pointer"},"$preview":{"width":1200,"height":640}}'>
+/* Shader kit */
+function shaderStage(logic, frag) {
+var calm = matchMedia('(prefers-reduced-motion: reduce)');
+var view, paint, buf, gl, uni, raf = 0, away = 0, shown = true, broken = false, fresh = true, before = '', tints = {};
+var time = 12, clock = 0, last = 0, down = false, inside = false, press = 0;
+var level = 0, ticks = 0, due = 0, next = 0, wait = 2, sharp = 1.5, rose = 0;
+var aim = [0.5, 0.5], mouse = [0.5, 0.5], trail = [], oops = 'This shader has an error. Ask Claude to fix it. ';
+function fail(text) { broken = true; halt(); sleep(); logic.error = text; logic.setState({}); }
+function part(kind, code) {
+var s = gl.createShader(kind);
+if (!s) return;
+gl.shaderSource(s, code); gl.compileShader(s);
+if (gl.getShaderParameter(s, gl.COMPILE_STATUS) || gl.isContextLost()) return s;
+var log = gl.getShaderInfoLog(s) || '', m = /ERROR: \d+:(\d+): (.*)/.exec(log);
+fail(oops + (m ? 'Shader line ' + m[1] + ': ' + m[2] : log));
+}
+function wake() {
+if (gl && gl.isContextLost()) gl = null;
+if (gl || broken) return !!gl;
+buf = document.createElement('canvas');
+gl = buf.getContext('webgl2', { alpha: false, antialias: false });
+if (!gl) {
+broken = !uni;
+if (broken) view.title = 'This browser can’t draw shaders. You can turn on hardware acceleration or try another browser.';
+return false;
+}
+var v = part(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID<<1&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}');
+var f = v && part(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nout vec4 outColor;\n#line 1\n' + frag);
+if (!f) return false;
+var prog = gl.createProgram();
+if (!prog) return false;
+gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) { fail(oops + gl.getProgramInfoLog(prog)); return false; }
+gl.useProgram(prog);
+uni = {};
+for (var i = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) {
+var a = gl.getActiveUniform(prog, i);
+uni[a.name.replace('[0]', '')] = { at: gl.getUniformLocation(prog, a.name), type: a.type };
+}
+fresh = true;
+return true;
+}
+function sleep() {
+var x = gl && gl.getExtension('WEBGL_lose_context');
+gl = null; if (x) x.loseContext();
+}
+function tint(color) {
+if (!tints[color]) {
+var g = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+g.fillStyle = color; g.fillRect(0, 0, 1, 1);
+tints[color] = Array.from(g.getImageData(0, 0, 1, 1).data.slice(0, 3), (n) => n / 255);
+}
+return tints[color];
+}
+function put(name, v) {
+var u = uni[name];
+if (!u) return;
+if (typeof v === 'string') v = tint(v);
+if (u.type === gl.FLOAT) gl.uniform1f(u.at, v);
+else if (u.type === gl.INT || u.type === gl.BOOL) gl.uniform1i(u.at, +v);
+else if (u.type === gl.FLOAT_VEC2) gl.uniform2fv(u.at, v);
+else if (u.type === gl.FLOAT_VEC3) gl.uniform3fv(u.at, v);
+}
+function draw(now) {
+var dt = Math.min(0.2, (now - last) / 1000), vals = logic.uniforms(), still = calm.matches, text = JSON.stringify(vals), rate = vals.speed == null ? 1 : vals.speed;
+last = now; clock += dt * rate;
+if (!still) time += dt * rate;
+if (!inside && !still) {
+aim = [0.5 + 0.3 * Math.sin(time * 0.37), 0.5 + 0.24 * Math.sin(time * 0.53 + 1.1)];
+drop(false);
+}
+var x = mouse[0], y = mouse[1], k = 1 - Math.pow(0.86, dt * 60);
+mouse = [x + (aim[0] - x) * k, y + (aim[1] - y) * k];
+press += ((down ? 1 : 0) - press) * k;
+var cw = view.clientWidth, ch = view.clientHeight, s = Math.min(devicePixelRatio || 1, 1.5);
+if (!view.__omCapGl) s = Math.pow(0.7, level) * Math.min(s, sharp, Math.sqrt(2.0736e6 / (cw * ch)));
+var w = Math.max(2, Math.round(cw * s)), h = Math.max(2, Math.round(ch * s));
+if (view.width !== w || view.height !== h) { view.width = w; view.height = h; fresh = true; }
+var moved = Math.abs(mouse[0] - x) + Math.abs(mouse[1] - y) > 0.0005 || (press > 0.01 && press < 0.99);
+if (still && !fresh && !moved && text === before) return;
+before = text; fresh = false;
+if (buf.width !== w || buf.height !== h) { buf.width = w; buf.height = h; }
+gl.viewport(0, 0, w, h);
+for (var name in vals) put(name, vals[name]);
+put('uTime', time); put('uResolution', [w, h]); put('uMouse', mouse); put('uPress', press);
+if (uni.uTrail) {
+var t = new Float32Array(36);
+for (var i = 0; i < 12; i++) {
+var p = trail[i] || [0, 0, clock + 1];
+t[i * 3] = p[0]; t[i * 3 + 1] = p[1]; t[i * 3 + 2] = clock - p[2];
+}
+gl.uniform3fv(uni.uTrail.at, t);
+}
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+paint.drawImage(buf, 0, 0);
+}
+function frame(now) {
+try { draw(now); } catch (e) { fail(oops + e.message); }
+}
+function count(now) { ticks = 0; due = now + 2e3; }
+function tune(now) {
+var f = frameElement;
+sharp = f && f.getBoundingClientRect().width < f.offsetWidth / 2 ? 1 : 1.5;
+if (ticks < 50 && !calm.matches) { level += level < 5; if (rose) wait = Math.min(wait * 2, 64); rose = 0; next = now + wait * 1e3; }
+else if (level) { if (now > next) { level--; rose = now; next = now + wait * 1e3; } }
+else if (rose && now - rose > 3e4) { rose = 0; wait = 2; }
+count(now);
+}
+function tick(now) {
+raf = gl && !gl.isContextLost() ? requestAnimationFrame(tick) : 0;
+if (!raf) return;
+ticks++;
+if (now > due) tune(now);
+if (view.__omCapGl || now - last > (inside ? 12 : Math.max(30, level * level * 4))) frame(now);
+}
+function run() { clearTimeout(away); if (view && !raf && wake()) { count(last = performance.now()); raf = requestAnimationFrame(tick); } }
+function halt() { cancelAnimationFrame(raf); raf = 0; }
+function drop(force) {
+var l = trail[0];
+if (!force && l && Math.hypot(l[0] - aim[0], l[1] - aim[1]) < 0.04) return;
+trail.unshift([aim[0], aim[1], clock]);
+trail.length = Math.min(trail.length, 12);
+}
+function point(e) {
+var r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+if (inside) { aim = [x, 1 - y]; if (shown) run(); } else down = false;
+return inside;
+}
+var on = {
+pointerover: point,
+pointermove: (e) => { if (point(e)) drop(false); },
+pointerdown: (e) => { if (point(e)) { down = true; drop(true); } },
+pointerup: () => { down = false; },
+pointerleave: () => { inside = false; down = false; }
+};
+var seen = new IntersectionObserver((es) => {
+clearTimeout(away);
+shown = es[es.length - 1].isIntersecting;
+if (shown) run();
+else { halt(); away = setTimeout(sleep, 1500); }
+});
+function hold(el) {
+for (var ev in on) document.documentElement[(el ? 'add' : 'remove') + 'EventListener'](ev, on[ev]);
+seen.disconnect();
+view = el;
+if (el) { paint = el.getContext('2d'); seen.observe(el); } else halt();
+}
+document.addEventListener('visibilitychange', () => count(performance.now()));
+hold(logic.view.current);
+if (wake()) frame(last = performance.now());
+return {
+update() { if (logic.view.current !== view) hold(logic.view.current); if (shown) run(); },
+stop() { halt(); clearTimeout(away); hold(null); sleep(); }
+};
+}
+var FRAG = `
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec2 uMouse;
+uniform vec3 uDeep;
+uniform vec3 uMid;
+uniform vec3 uAmber;
+uniform vec3 uCool;
+uniform float uLook;
+uniform float uDensity;
+uniform float uPull;
+uniform float uCalm;
+uniform float uUnit;
+uniform float uSeed;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+vec2 grad(vec2 i) { float a = hash(i) * 6.28318; return vec2(cos(a), sin(a)); }
+float gnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(dot(grad(i), f), dot(grad(i + vec2(1, 0)), f - vec2(1, 0)), u.x),
+             mix(dot(grad(i + vec2(0, 1)), f - vec2(0, 1)), dot(grad(i + vec2(1, 1)), f - vec2(1, 1)), u.x), u.y);
+}
+vec2 ground(vec2 p, float t) {
+  float d = 1.0 / max(0.95 - p.y, 0.05);
+  return vec2(p.x * d, d + t * 0.12) * uDensity;
+}
+vec3 pixels(vec2 p, vec2 m, float t) {
+  float d = 1.0 / max(0.95 - p.y, 0.05);
+  vec2 w = ground(p, t);
+  vec2 mw = ground(m, t);
+  vec2 cell = floor(w);
+  vec2 f = fract(w);
+  float bend = 2.0 * gnoise(cell * 0.11 + vec2(t * 0.05, 0.0));
+  float h = 0.5 + 0.5 * sin(cell.x * 0.33 + cell.y * 0.21 - t * 0.9 + bend);
+  float dm = length(cell + 0.5 - mw);
+  h = clamp(h + uPull * exp(-dm * dm * 0.09), 0.0, 1.0);
+  float size = mix(0.12, 0.42, h);
+  float box = max(abs(f.x - 0.5), abs(f.y - 0.5)) - size;
+  float aa = 0.03 + 0.02 * d;
+  float mask = 1.0 - smoothstep(-aa, aa, box);
+  vec3 tone = mix(uMid, uCool, smoothstep(0.55, 0.9, h) * 0.55);
+  float crest = smoothstep(0.84, 0.97, h);
+  float spark = step(0.988, hash(cell + floor(t * 0.6)));
+  tone = mix(tone, uAmber, max(crest, spark));
+  float fog = 1.0 - smoothstep(0.9, 3.2, d);
+  float lit = mask * fog * mix(0.22, 1.0, h);
+  return mix(uDeep, tone, lit);
+}
+vec3 waves(vec2 p, vec2 m, float t) {
+  vec3 col = uDeep;
+  float px = 1.6 / uResolution.y;
+  for (int i = 0; i < 14; i++) {
+    float fi = float(i);
+    float y = -0.30 + fi * 0.045;
+    y += 0.10 * sin(p.x * 1.9 + t * 0.32 + fi * 0.36);
+    y += 0.16 * gnoise(vec2(p.x * 1.1 + fi * 0.17, t * 0.11 + fi * 0.31));
+    float near = exp(-(p.x - m.x) * (p.x - m.x) * 7.0);
+    y += uPull * 0.35 * near * (m.y - y);
+    float dist = abs(p.y - y);
+    float line = 1.0 - smoothstep(0.0, px * 2.0, dist - px * 0.5);
+    float halo = exp(-dist * 60.0) * 0.18;
+    float k = fi / 13.0;
+    vec3 tone = mix(uCool, uAmber, smoothstep(0.25, 0.85, k));
+    tone = mix(uMid, tone, 0.35 + 0.65 * sin(k * 3.14159));
+    float bead = fract(p.x * uDensity * 0.35 - t * (0.18 + 0.05 * fi) + hash(vec2(fi, 3.0)));
+    float glint = (1.0 - smoothstep(0.0, 0.06, bead)) * exp(-dist * 220.0);
+    col += tone * (line * 0.75 + halo) + uAmber * glint * 1.6;
+  }
+  return 1.0 - exp(-col * 1.3);
+}
+float strandY(float x, float fi, float t, float cnt) {
+  float y = -0.5 + (fi + 0.5) / cnt;
+  y += 0.07 * sin(x * 1.7 + t * 0.25 + fi * 0.5);
+  y += 0.14 * gnoise(vec2(x * 0.9 + fi * 0.21, t * 0.08 + fi * 0.37));
+  return y;
+}
+vec3 pick(float h) {
+  if (h < 0.4) return uAmber;
+  if (h < 0.65) return vec3(1.0, 0.92, 0.6);
+  if (h < 0.85) return uCool;
+  return vec3(0.9, 0.92, 1.0);
+}
+vec3 web(vec2 p, vec2 m, float t, float cnt, float ry) {
+  vec3 glow = vec3(0.0);
+  float n = uDensity * 0.9;
+  for (int i = 0; i < 9; i++) {
+    float fi = float(i);
+    if (fi >= cnt) break;
+    float y = strandY(p.x, fi, t, cnt);
+    float dy = (p.y - y) * ry;
+    float thread = 1.0 - smoothstep(0.4, 1.0, abs(dy));
+    glow += uMid * thread * 0.55;
+    float off = fi * 0.37;
+    float c = floor(p.x * n + off);
+    float h1 = hash(vec2(c, fi));
+    float h2 = hash(vec2(c + 7.3, fi + 1.7));
+    float h3 = hash(vec2(c + 3.1, fi + 9.2));
+    float lit = step(0.22, hash(vec2(c + 1.9, fi + 4.4)));
+    float xn = (c + 0.25 + 0.5 * h1 - off) / n;
+    vec2 pn = vec2(xn, strandY(xn, fi, t, cnt));
+    vec2 d = (p - pn) * ry;
+    float s = 1.4 + 2.0 * h2;
+    float shape = length(d);
+    if (h3 > 0.3) shape = max(abs(d.x), abs(d.y));
+    if (h3 > 0.55) shape = (abs(d.x) + abs(d.y)) * 0.8;
+    if (h3 > 0.8) shape = max(abs(d.x) * 0.4, abs(d.y) * 1.6);
+    float node = 1.0 - smoothstep(s - 0.5, s + 0.5, shape);
+    float fire = exp(-fract(t * (0.25 + 0.3 * h2) + h1) * 7.0);
+    vec2 dm = pn - m;
+    float excite = uPull * exp(-dot(dm, dm) * 12.0);
+    glow += pick(h2) * node * lit * (0.32 + 0.9 * fire + 0.8 * excite);
+    float dir = mod(fi, 2.0) < 0.5 ? 1.0 : -1.0;
+    float pu = fract(p.x * 0.45 - dir * t * (0.10 + 0.05 * hash(vec2(fi, 5.0))) + hash(vec2(fi, 3.0)));
+    float pdx = (pu - 0.5) / 0.45 * ry;
+    float pulse = 1.0 - smoothstep(1.2, 2.0, length(vec2(pdx, dy)));
+    float seg = (1.0 - smoothstep(0.0, 50.0, abs(pdx))) * thread;
+    glow += uAmber * (pulse * 1.2 + seg * 0.4);
+  }
+  return glow;
+}
+vec3 neurons(vec2 p, vec2 m, float t, float fade) {
+  float z = uUnit / 480.0;
+  vec2 shift = vec2(uSeed * 5.0, (fract(uSeed * 0.37) - 0.5) * 0.6 * step(0.5, uSeed));
+  vec2 q = p * z + shift;
+  vec2 mq = m * z + shift;
+  vec3 base = mix(uDeep, uMid, 0.3 * clamp(0.5 - p.y, 0.0, 1.0));
+  vec2 behind = vec2(3.1, 0.13);
+  vec3 back = web(q * 1.35 + behind, mq * 1.35 + behind, t * 0.7 + 20.0, 9.0, 480.0);
+  vec3 front = web(q, mq, t, 8.0, 480.0);
+  return min(base + (back * 0.4 + front) * fade, vec3(1.0));
+}
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+  vec2 m = (uMouse - 0.5) * uResolution / uResolution.y;
+  float t = uTime;
+  float fade = 1.0 - uCalm * smoothstep(0.38, 0.66, gl_FragCoord.y / uResolution.y);
+  vec3 col = uLook < 0.5 ? pixels(p, m, t) : (uLook < 1.5 ? waves(p, m, t) : neurons(p, m, t, fade));
+  outColor = vec4(col, 1.0);
+}
+`;
+class Component extends DCLogic {
+constructor(props) { super(props); this.view = React.createRef(); }
+componentDidMount() { this.stage = shaderStage(this, FRAG); }
+componentDidUpdate() { this.stage.update(); }
+componentWillUnmount() { this.stage.stop(); }
+uniforms() {
+const p = this.props;
+return { speed: p.speed ?? 1, uLook: ['Pixels', 'Waves', 'Neurons'].indexOf(p.look ?? 'Pixels'), uDensity: p.density ?? 9, uDeep: p.deep ?? '#0a1730', uMid: p.mid ?? '#1d3f78', uAmber: p.amber ?? '#ffa51f', uCool: p.cool ?? '#6ee7ff', uPull: p.pull ?? 0.7, uCalm: p.calm ?? 0, uUnit: p.unit ?? 480, uSeed: p.seed ?? 0 };
+}
+renderVals() {
+if (this.error) throw new Error(this.error);
+return { view: this.view };
+}
+}
+</script>
+</body>
+</html>
