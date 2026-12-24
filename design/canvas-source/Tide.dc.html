@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction C, Quiet Tide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5f7a}a:hover{color:#0b1d3a}
+a:focus-visible{outline:2px solid #0b5f7a;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #0d1027; background: #ffffff">
+<header style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="#top" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #0b1d3a; text-decoration: none">wealthbot</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 16px; align-items: center">
+<a href="#platform" style="color: #0d1027; text-decoration: none">Platform</a>
+<a href="#firms" style="color: #0d1027; text-decoration: none">For firms</a>
+<a href="#custody" style="color: #0d1027; text-decoration: none">Custody</a>
+<a href="#company" style="color: #0d1027; text-decoration: none">Company</a>
+<a href="https://demo.wealthbot.io" style="color: #ffffff; background: #0b1d3a; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 500">Open the live demo</a>
+</nav>
+</header>
+<main id="top">
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 0">
+<h1 style="margin: 0; max-width: 1000px; font-weight: 700; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.035em; color: #0b1d3a">Run the whole firm on the custodian you chose.</h1>
+<p style="margin: 32px 0 0; max-width: 600px; font-size: 20px; line-height: 1.5; color: #3b4566">Wealthbot gives boutique RIAs and breakaway advisors one place for onboarding, identity verification, risk profiling and portfolio management.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<a href="https://demo.wealthbot.io" style="color: #ffffff; background: #0b1d3a; padding: 16px 28px; border-radius: 999px; text-decoration: none; font-size: 17px; font-weight: 500">Open the live demo</a>
+<a href="#contact" style="font-size: 17px; font-weight: 500">Book a 45-minute walkthrough</a>
+</div>
+</section>
+<div style="position: relative; margin-top: 24px">
+<svg aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="none" style="display: block; width: 100%; height: 520px">
+<defs>
+<linearGradient id="tide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#35c4e6"/><stop offset="0.55" stop-color="#0b1d3a"/><stop offset="1" stop-color="#d4ae3c"/></linearGradient>
+<path id="w" d="M-20 200 C 200 120, 380 300, 620 220 S 980 60, 1180 200 S 1380 300, 1460 230" fill="none" stroke="url(#tide)" stroke-width="1.4"/>
+</defs>
+<use href="#w" y="-90" opacity="0.25"/><use href="#w" y="-66" opacity="0.35"/><use href="#w" y="-44" opacity="0.45"/><use href="#w" y="-24" opacity="0.6"/><use href="#w" y="-6" opacity="0.75"/><use href="#w" y="10" opacity="0.9"/><use href="#w" y="26"/><use href="#w" y="44" opacity="0.9"/><use href="#w" y="64" opacity="0.75"/><use href="#w" y="86" opacity="0.6"/><use href="#w" y="110" opacity="0.45"/><use href="#w" y="136" opacity="0.35"/><use href="#w" y="164" opacity="0.25"/><use href="#w" y="194" opacity="0.18"/>
+</svg>
+<div style="position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: min(560px, calc(100% - 48px)); background: #ffffff; border: 1px solid #d5dbee; border-radius: 12px; box-shadow: 0 30px 60px -30px rgba(11, 29, 58, 0.35); padding: 28px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px">
+<div style="font-size: 18px; font-weight: 600; color: #0b1d3a">New household onboarding</div>
+<div style="font-size: 14px; color: #3b4566">Product illustration</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e6eaf5; font-size: 16px"><span>Identity verified through Plaid</span><span style="color: #0b5f7a; font-weight: 600">Done</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e6eaf5; font-size: 16px"><span>Risk questionnaire</span><span style="color: #0b5f7a; font-weight: 600">Done</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e6eaf5; font-size: 16px"><span>Accounts opened at custodian</span><span style="color: #6b5200; font-weight: 600">In review</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e6eaf5; font-size: 16px; color: #3b4566"><span>Portfolio template assigned</span><span>Waiting on you</span></div>
+</div>
+</div>
+</div>
+<section id="firms" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 88px">
+<h2 style="margin: 0 0 48px; max-width: 760px; font-weight: 700; font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; color: #0b1d3a">Built around the people on both sides of the relationship.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px">
+<div>
+<h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600">For advisors</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">A firm dashboard, model templates, custom asset classes and rebalancing controls, with an audit log behind every action.</p>
+</div>
+<div>
+<h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600">For their clients</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">A portal to open accounts, follow their investments and message their advisor directly.</p>
+</div>
+<div>
+<h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 600">For enterprises</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">White-label, multi-tenant deployment with each firm's data kept separate.</p>
+</div>
+</div>
+</section>
+<section id="contact" style="background: #0b1d3a; color: #e6ebff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<p style="margin: 0; flex: 1 1 480px; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em">See it with your own firm in mind.</p>
+<a href="mailto:hi@wealthbot.io" style="color: #0b1d3a; background: #ffeb99; padding: 16px 28px; border-radius: 999px; text-decoration: none; font-size: 17px; font-weight: 600">Email hi@wealthbot.io</a>
+</div>
+</section>
+</main>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 36px 32px; font-size: 15px; color: #3b4566">© Wealthbot Corp, Miami, Florida</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

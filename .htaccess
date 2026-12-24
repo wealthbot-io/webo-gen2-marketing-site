@@ -1,27 +1,9 @@
-# Force refresh of CSS files with old version numbers
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    # Redirect old CSS versions to the new version
-    RewriteCond %{QUERY_STRING} ^v=20250913-[0-9]$ [NC]
-    RewriteRule ^styles\.css$ /styles.css?v=20250914-1 [R=302,L]
-</IfModule>
-
-# Set cache control headers
+# Cache control (Apache hosts only; ignored on Vercel)
 <IfModule mod_headers.c>
-    # Force revalidation of CSS files
-    <FilesMatch "\.css$">
+    <FilesMatch "\.(html|js|css)$">
         Header set Cache-Control "no-cache, must-revalidate"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
     </FilesMatch>
-
-    # Cache images for 1 week
     <FilesMatch "\.(jpg|jpeg|png|gif|ico)$">
         Header set Cache-Control "max-age=604800, public"
     </FilesMatch>
-</IfModule>
-
-# Prevent 404 errors for the old image by redirecting to homepage
-<IfModule mod_rewrite.c>
-    RewriteRule ^20250909_1401_Robot.*\.png$ / [R=301,L]
 </IfModule>
