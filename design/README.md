@@ -1,17 +1,17 @@
 # Wealthbot.io redesign: concept and direction
 
-This folder preserves the redesign concept agreed in November 2026 so the direction, the reasoning and a working starting point live in the repo. Nothing here is deployed. The live site (`/index.html`, `/styles.css`, `/script.js`) is untouched.
+This folder records the redesign agreed in November 2026: the direction, the reasoning and the rules behind the pages at the repository root.
 
 ## What is in here
 
+The redesign now lives at the repository root (`/index.html`, `/platform.html`, `/neuron-field.js`). The previous mascot site is preserved on the branch `legacy/v1-mascot-design`.
+
 | Path | What it is |
 |---|---|
-| `prototype/index.html` | The approved homepage as plain, standalone HTML. Open it in a browser. |
-| `prototype/platform.html` | The approved inner page template (Onboarding and identity). |
-| `prototype/neuron-field.js` | The animated neuron map as a small dependency-free WebGL2 script. |
+| `README.md` | This document: the brief, the approved direction and the rules to follow when extending the site. |
 | `canvas-source/` | The original mockup files from the Claude design canvas, including every explored direction. These need the canvas runtime to render; keep them as a record. |
 
-The prototype uses inline styles because it was exported from mockups. Treat it as a visual and structural reference for the real build, not as production code.
+The pages still use inline styles because they were exported from mockups. Porting them into components is the recommended next step (see Recommended build).
 
 ## The brief
 
@@ -105,8 +105,9 @@ The robot mascot was removed from the hero in every direction because it was the
 
 ## Open items before launch
 
-- [ ] Product screenshots to replace the placeholder box on the inner page.
-- [ ] Disclosure text from counsel for the footer.
+- [ ] Product screenshots for the platform page. The mockup had a screenshot placeholder under "What your client sees"; it was removed from the live page until a real capture exists.
+- [ ] Disclosure text from counsel for the footer. The placeholder was removed from the live pages; add the real text when it is ready.
+- [ ] Build the remaining pages (Client profiling, Portfolio management, Your custodian, Company). Until then their links point to the matching homepage sections.
 - [ ] Review all copy. The company story, the inner page text and the card figures ("3 households", "Moderate growth") are drafts and illustrations, not approved content.
 - [ ] Logo as an SVG. The prototype uses a typed wordmark.
 - [ ] Decide whether the Webo mascot appears anywhere on the new site.

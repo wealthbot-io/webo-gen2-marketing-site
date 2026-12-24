@@ -1,319 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>wealthbot.io - Portfolio Management Platform for RIAs | Automated Wealth Management</title>
-    <meta name="description" content="Professional portfolio management platform for Registered Investment Advisors. Manage client portfolios with 144+ institutional securities, automated rebalancing, risk profiling, and comprehensive reporting. A beautiful bond between robo and human advisor." />
-    <meta name="keywords" content="wealth management, portfolio management, RIA platform, robo advisor, investment management, automated rebalancing, risk profiling, financial advisor software, portfolio templates, institutional securities, client management, wealthbot" />
-    <meta name="author" content="wealthbot.io" />
-    <link rel="canonical" href="https://wealthbot.io" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealthbot | The operating system for the modern RIA</title>
+<meta name="description" content="Onboarding, identity verification, risk profiling and portfolio management for boutique RIAs and breakaway advisors, on the custodian you already use.">
+<link rel="canonical" href="https://wealthbot.io/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a1730">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wealthbot">
+<meta property="og:url" content="https://wealthbot.io/">
+<meta property="og:title" content="Wealthbot | The operating system for the modern RIA">
+<meta property="og:description" content="Onboarding, identity verification, risk profiling and portfolio management for boutique RIAs and breakaway advisors, on the custodian you already use.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wealthbot | The operating system for the modern RIA">
+<meta name="twitter:description" content="Onboarding, identity verification, risk profiling and portfolio management for boutique RIAs and breakaway advisors, on the custodian you already use.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wealthbot","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"The operating system for the modern RIA: onboarding, identity verification, risk profiling and portfolio management on the custodian you already use.","url":"https://wealthbot.io","provider":{"@type":"Organization","name":"Wealthbot Corp","url":"https://wealthbot.io","contactPoint":{"@type":"ContactPoint","email":"hi@wealthbot.io","contactType":"customer service"}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b1d3a}a:hover{color:#b25a00}
+a:focus-visible{outline:2px solid #ffa51f;outline-offset:3px}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{animation:drift 12s ease-in-out infinite}
+.card:nth-child(2){animation-delay:-4s}.card:nth-child(3){animation-delay:-8s}
+@keyframes dx{0%{left:0;opacity:0}1.5%{opacity:1}25%{left:100%;opacity:1}27%,100%{left:100%;opacity:0}}
+@keyframes dy{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}6.25%{transform:translateY(-10.5px);animation-timing-function:cubic-bezier(.12,0,.39,0)}12.5%{transform:translateY(0);animation-timing-function:cubic-bezier(.61,1,.88,1)}18.75%{transform:translateY(10.5px);animation-timing-function:cubic-bezier(.12,0,.39,0)}25%,100%{transform:translateY(0)}}
+@keyframes lit{0%,30%,100%{background:#0b1d3a;color:#fff;box-shadow:0 0 0 0 rgba(255,165,31,0)}3%,22%{background:#ffa51f;color:#0a1730;box-shadow:0 0 0 8px rgba(255,165,31,.22)}}
+.dotx{position:absolute;left:0;top:0;opacity:0;animation:dx 8s linear infinite}.doty{animation:dy 8s infinite}.node{animation:lit 8s infinite}
+@media (prefers-reduced-motion: reduce){.card,.dotx,.doty,.node{animation:none}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #0d1027; background: #ffffff">
+<header style="background: #ffffff; border-bottom: 1px solid #e6eaf5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<a href="#top" style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none">wealthbot</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 36px; font-size: 16px; font-weight: 500; align-items: center">
+<a href="platform.html" style="text-decoration: none">Platform</a>
+<a href="#firms" style="text-decoration: none">For firms</a>
+<a href="#custody" style="text-decoration: none">Custody</a>
+<a href="#company" style="text-decoration: none">Company</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 16px">
+<a href="#contact" style="font-weight: 600; text-decoration: none">Contact</a>
+<a href="https://demo.wealthbot.io" style="color: #0a1730; background: #ffa51f; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 700">Open the live demo</a>
+</div>
+</div>
+</header>
+<section id="top" style="position: relative; min-height: 800px; overflow: hidden; background: #0a1730">
+<canvas class="neuron-field" aria-hidden="true" data-unit="480" data-seed="0" data-calm="1" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: relative; max-width: 1100px; margin: 0 auto; padding: 88px 32px 420px; text-align: center; pointer-events: none">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(46px, 7.2vw, 108px); line-height: 0.93; letter-spacing: -0.05em; color: #ffffff">The operating system for the modern RIA.</h1>
+<p style="margin: 28px auto 0; max-width: 580px; font-size: 20px; line-height: 1.5; color: #dfe5ff">Wealthbot runs onboarding, profiling and rebalancing in the background so boutique RIAs can spend their time with clients.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; pointer-events: auto">
+<a href="https://demo.wealthbot.io" style="color: #0a1730; background: #ffa51f; padding: 16px 28px; border-radius: 8px; text-decoration: none; font-size: 17px; font-weight: 700">Open the live demo</a>
+<a href="#contact" style="color: #ffffff; font-size: 17px; font-weight: 600">Book a 45-minute walkthrough</a>
+</div>
+</div>
+</section>
+<div style="position: relative; max-width: 1100px; margin: -150px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; pointer-events: none">
+<div class="card" style="background: #ffffff; border-radius: 20px; padding: 28px; box-shadow: 0 40px 80px -30px rgba(10, 23, 48, 0.55); border: 1px solid #e6eaf5">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">Onboarding</div>
+<div style="margin-top: 14px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #0b1d3a">Identity verified</div>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<div style="font-size: 15px; line-height: 1.5; color: #3b4566">Plaid check passed. Accounts in review at the custodian.</div>
+</div>
+<div class="card" style="background: #ffffff; border-radius: 20px; padding: 28px; box-shadow: 0 40px 80px -30px rgba(10, 23, 48, 0.55); border: 1px solid #e6eaf5">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">Risk profile</div>
+<div style="margin-top: 14px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #0b1d3a">Moderate growth</div>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<div style="font-size: 15px; line-height: 1.5; color: #3b4566">Scored on the Grable and Lytton scale.</div>
+</div>
+<div class="card" style="background: #ffffff; border-radius: 20px; padding: 28px; box-shadow: 0 40px 80px -30px rgba(10, 23, 48, 0.55); border: 1px solid #e6eaf5">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">Rebalancing</div>
+<div style="margin-top: 14px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #0b1d3a">3 households</div>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<div style="font-size: 15px; line-height: 1.5; color: #3b4566">Outside tolerance and ready for your review.</div>
+</div>
+</div>
+<p style="max-width: 1100px; margin: 20px auto 0; padding: 0 32px; font-size: 14px; color: #4a5578; text-align: center">Product illustrations, not live data.</p>
+<main>
+<section id="platform" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<h2 style="margin: 0; flex: 1 1 380px; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a">Quiet technology under a human relationship.</h2>
+<div style="flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 48px">
+<div><div style="position: relative; height: 42px; border-radius: 10px; overflow: hidden; background: #0a1730; margin-bottom: 18px"><canvas class="neuron-field" aria-hidden="true" data-unit="42" data-seed="1" data-calm="0" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Onboarding and identity</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Clients open accounts online with identity checks through Plaid. Adopt it on its own before anything else.</p></div>
+<div><div style="position: relative; height: 42px; border-radius: 10px; overflow: hidden; background: #0a1730; margin-bottom: 18px"><canvas class="neuron-field" aria-hidden="true" data-unit="42" data-seed="2" data-calm="0" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Client profiling</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Risk questionnaires on the Grable and Lytton scale, with overrides for each account's goal.</p></div>
+<div><div style="position: relative; height: 42px; border-radius: 10px; overflow: hidden; background: #0a1730; margin-bottom: 18px"><canvas class="neuron-field" aria-hidden="true" data-unit="42" data-seed="3" data-calm="0" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Portfolio management</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Versioned model templates, rebalancing triggers you set, and reporting across every account.</p></div>
+<div><div style="position: relative; height: 42px; border-radius: 10px; overflow: hidden; background: #0a1730; margin-bottom: 18px"><canvas class="neuron-field" aria-hidden="true" data-unit="42" data-seed="4" data-calm="0" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Your custodian</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Keep the custodian you already work with. Nothing here asks you to move assets.</p></div>
+</div>
+</section>
+<section id="firms" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a; max-width: 760px; margin-bottom: 40px">Built for both sides of the relationship.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e6eaf5; box-shadow: 0 24px 50px -34px rgba(10, 23, 48, 0.45)">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">For advisors</div>
+<h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: #0b1d3a">Run the practice from one dashboard</h3>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Model templates, custom asset classes and rebalancing controls, with an audit log behind every action.</p>
+</div>
+<div style="background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e6eaf5; box-shadow: 0 24px 50px -34px rgba(10, 23, 48, 0.45)">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">For their clients</div>
+<h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: #0b1d3a">A portal that keeps them close</h3>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Clients open accounts, follow their investments and message their advisor directly.</p>
+</div>
+<div style="background: #ffffff; border-radius: 20px; padding: 28px; border: 1px solid #e6eaf5; box-shadow: 0 24px 50px -34px rgba(10, 23, 48, 0.45)">
+<div style="font-size: 15px; font-weight: 600; color: #3b4566">For enterprises</div>
+<h3 style="margin: 14px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: #0b1d3a">Your brand, many firms</h3>
+<div aria-hidden="true" style="display: flex; gap: 10px; margin: 20px 0 16px"><div style="width: 58%; height: 3px; background: #0b1d3a"></div><div style="width: 20px; height: 3px; background: #ffa51f"></div></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">White-label, multi-tenant deployment with data kept separate for each firm.</p>
+</div>
+</div>
+</section>
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px; overflow-x: clip">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a; max-width: 760px; margin-bottom: 12px">From a new firm to a rebalanced household.</h2>
+<p style="margin: 0 0 48px; font-size: 18px; line-height: 1.6; color: #3b4566; max-width: 600px">Start with client onboarding alone and add the rest when your firm is ready.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px">
+<li><div style="position: relative; height: 48px; margin-bottom: 20px"><svg aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; display: block"><path d="M0 12 C25 -2 25 -2 50 12 S75 26 100 12" fill="none" stroke="#0b1d3a" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div aria-hidden="true" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; pointer-events: none"><div class="dotx" style="animation-delay: 0s"><div class="doty" style="animation-delay: 0s; width: 10px; height: 10px; margin: 7px 0 0 -5px; border-radius: 10px; background: #ffa51f; box-shadow: 0 0 0 4px rgba(255, 165, 31, 0.25)"></div></div></div><div class="node" style="animation-delay: 0s; position: relative; width: 48px; height: 48px; border-radius: 48px; background: #0b1d3a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">1</div></div>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Set up your firm</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Connect your custodian, define asset classes and build model templates by risk level.</p></li>
+<li><div style="position: relative; height: 48px; margin-bottom: 20px"><svg aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; display: block"><path d="M0 12 C25 -2 25 -2 50 12 S75 26 100 12" fill="none" stroke="#0b1d3a" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div aria-hidden="true" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; pointer-events: none"><div class="dotx" style="animation-delay: 2s"><div class="doty" style="animation-delay: 2s; width: 10px; height: 10px; margin: 7px 0 0 -5px; border-radius: 10px; background: #ffa51f; box-shadow: 0 0 0 4px rgba(255, 165, 31, 0.25)"></div></div></div><div class="node" style="animation-delay: 2s; position: relative; width: 48px; height: 48px; border-radius: 48px; background: #0b1d3a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">2</div></div>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Invite a client</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">They verify identity through Plaid and complete a Grable and Lytton risk questionnaire.</p></li>
+<li><div style="position: relative; height: 48px; margin-bottom: 20px"><svg aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; display: block"><path d="M0 12 C25 -2 25 -2 50 12 S75 26 100 12" fill="none" stroke="#0b1d3a" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div aria-hidden="true" style="position: absolute; left: 48px; top: 12px; width: calc(100% - 8px); height: 24px; pointer-events: none"><div class="dotx" style="animation-delay: 4s"><div class="doty" style="animation-delay: 4s; width: 10px; height: 10px; margin: 7px 0 0 -5px; border-radius: 10px; background: #ffa51f; box-shadow: 0 0 0 4px rgba(255, 165, 31, 0.25)"></div></div></div><div class="node" style="animation-delay: 4s; position: relative; width: 48px; height: 48px; border-radius: 48px; background: #0b1d3a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">3</div></div>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Assign portfolios</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Match each account to a template and override the baseline where a goal calls for it.</p></li>
+<li><div style="position: relative; height: 48px; margin-bottom: 20px"><div class="node" style="animation-delay: 6s; position: relative; width: 48px; height: 48px; border-radius: 48px; background: #0b1d3a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">4</div></div>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Rebalance and report</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3b4566">Set the triggers, review drift across households and send reports clients can read.</p></li>
+</ol>
+</section>
+<section id="custody" style="position: relative; background: #0a1730; color: #e6ebff; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" style="position: absolute; left: 0; top: -1px; width: 100%; height: 60px; display: block"><path d="M0 0 H1440 V22 C1200 60 960 0 720 26 S240 58 0 20 Z" fill="#ffffff"/></svg>
+<svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 60px; display: block"><path d="M0 60 H1440 V30 C1180 0 940 56 700 30 S220 4 0 36 Z" fill="#ffffff"/></svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 136px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.04em; color: #ffffff">Your custodian stays your custodian.</h2>
+<p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #dfe5ff">Wealthbot is the technology layer on top. You bring the custodian you already work with, and nothing here asks you to move assets.</p>
+</div>
+<a href="#contact" style="color: #0a1730; background: #ffeb99; padding: 16px 28px; border-radius: 8px; text-decoration: none; font-size: 17px; font-weight: 700">Talk to us about custody</a>
+</div>
+</section>
+<section id="company" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a; flex: 1 1 380px">Open source since 2015. Rebuilt for how independent firms work now.</h2>
+<div style="flex: 1 1 480px">
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.65; color: #3b4566">Wealthbot began as an open-source portfolio management project. Firms liked what it did, but running it yourself asked too much of an advisory practice.</p>
+<p style="margin: 0 0 24px; font-size: 18px; line-height: 1.65; color: #3b4566">The second generation is a hosted platform, so a firm can start with a login instead of a server.</p>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://wealthbot.io" />
-    <meta property="og:title" content="wealthbot.io - Professional Portfolio Management Platform for RIAs" />
-    <meta property="og:description" content="Manage client portfolios with institutional securities, automated rebalancing, and comprehensive risk assessment. The beautiful bond between robo and human advisor." />
-    <meta property="og:image" content="https://wealthbot.io/assets/images/webo2-logo-300-w-t.png" />
-    <meta property="og:site_name" content="wealthbot.io" />
+</div>
+</section>
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
+<div style="background: #ffffff; border-radius: 20px; border: 1px solid #e6eaf5; box-shadow: 0 40px 80px -40px rgba(10, 23, 48, 0.5); padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px"><h2 style="margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; color: #0b1d3a">See it with your own firm in mind.</h2><p style="margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: #3b4566; max-width: 520px">The demo is live and self-serve. When you want a guided look, we set aside 45 minutes.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<a href="https://demo.wealthbot.io" style="color: #0a1730; background: #ffa51f; padding: 16px 28px; border-radius: 8px; text-decoration: none; font-size: 17px; font-weight: 700">Open the live demo</a>
+<a href="mailto:hi@wealthbot.io" style="font-size: 17px; font-weight: 600">Email hi@wealthbot.io</a>
+</div>
+</div>
+</section>
+</main>
+<footer style="background: #0a1730; color: #b7c0e6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px">
+<div><a href="index.html" style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; text-decoration: none">wealthbot</a><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; max-width: 260px">The operating system for the modern RIA.</p></div>
+<div><h3 style="margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #ffffff">Platform</h3><div style="display: flex; flex-direction: column; gap: 10px"><a href="platform.html" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Onboarding and identity</a><a href="index.html#platform" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Client profiling</a><a href="index.html#platform" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Portfolio management</a><a href="index.html#custody" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Your custodian</a></div></div>
+<div><h3 style="margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #ffffff">Company</h3><div style="display: flex; flex-direction: column; gap: 10px"><a href="index.html#company" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Our story</a></div></div>
+<div><h3 style="margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #ffffff">Get in touch</h3><div style="display: flex; flex-direction: column; gap: 10px"><a href="https://demo.wealthbot.io" style="color: #b7c0e6; text-decoration: none; font-size: 15px">Open the live demo</a><a href="mailto:hi@wealthbot.io" style="color: #b7c0e6; text-decoration: none; font-size: 15px">hi@wealthbot.io</a></div></div>
+</div>
+<div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px">
+<span>© Wealthbot Corp, Miami, Florida</span>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://wealthbot.io" />
-    <meta name="twitter:title" content="wealthbot.io - Portfolio Management Platform for RIAs" />
-    <meta name="twitter:description" content="Professional wealth management with automated rebalancing, risk profiling, and 144+ institutional securities." />
-    <meta name="twitter:image" content="https://wealthbot.io/assets/images/webo2-logo-300-w-t.png" />
-
-    <!-- Additional SEO -->
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    <meta name="theme-color" content="#0b1522" />
-    <meta property="og:image:alt" content="wealthbot.io - Portfolio Management Platform" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:image:alt" content="wealthbot.io - Portfolio Management Platform" />
-    <meta name="theme-color" content="#0b1522" />
-    <meta property="og:image:alt" content="wealthbot.io - Portfolio Management Platform" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:image:alt" content="wealthbot.io - Portfolio Management Platform" />
-
-    <link rel="icon" type="image/png" href="assets/images/webo2-logo-300-w-t.png" />
-    <link rel="apple-touch-icon" href="assets/images/webo2-logo-300-w-t.png" />
-
-    <link rel="preload" as="image" href="assets/images/webo-standing-smiling.png" />
-
-    <link rel="stylesheet" href="styles.css?v=20250914-1" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "wealthbot.io",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "description": "Professional portfolio management platform for Registered Investment Advisors with automated rebalancing and risk profiling",
-      "url": "https://wealthbot.io",
-      "provider": {
-        "@type": "Organization",
-        "name": "wealthbot.io",
-        "url": "https://wealthbot.io",
-        "logo": "https://wealthbot.io/assets/images/webo2-logo-300-w-t.png",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "hi@wealthbot.io",
-          "contactType": "customer service"
-        }
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "Contact for pricing",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Portfolio Template Management",
-        "144+ Institutional Securities",
-        "Automated Rebalancing",
-        "Risk Profiling & Assessment",
-        "Client Account Management",
-        "Real-time Performance Tracking",
-        "Compliance Reporting",
-        "Backtesting Tools"
-      ],
-      "screenshot": "https://wealthbot.io/assets/images/webo-standing-smiling.png"
-    }
-    </script>
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Primary">
-        <a href="#home" class="brand">
-          <img src="assets/images/webo2-logo-300-w-t.png" alt="wealthbot.io - Portfolio Management Platform Logo" class="brand-logo" />
-          <span class="brand-name">wealthbot.io</span>
-        </a>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Toggle navigation">
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-        </button>
-        <ul id="nav-list" class="nav-list">
-          <li><a href="#home" class="nav-link is-active">Home</a></li>
-          <li><a href="#platform" class="nav-link">Platform</a></li>
-          <li><a href="#solutions" class="nav-link">Solutions</a></li>
-          <li><a href="#insights" class="nav-link">Insights</a></li>
-          <li><a href="#how" class="nav-link">How it works</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main>
-      <section id="home" class="section hero" aria-label="Hero">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <h1>Professional Portfolio Management Platform</h1>
-            <p class="hero-tagline">A Beautiful Bond Between a Robo and Human Advisor</p>
-            <p>Enterprise-grade wealth management system for Registered Investment Advisors. Manage client portfolios with institutional securities, automated rebalancing, and comprehensive risk assessment.</p>
-            <div class="hero-cta">
-              <a href="#contact" class="btn btn-primary">Get started</a>
-              <a href="#platform" class="btn btn-ghost">Explore platform</a>
-            </div>
-            <div class="hero-quote reveal insight-quote-bg">
-              <blockquote>
-                The individual investor should act consistently as an investor and not as a speculator.
-              </blockquote>
-              <p class="quote-author">— Benjamin Graham, The Intelligent Investor</p>
-            </div>
-          </div>
-          <div class="hero-art reveal">
-            <div class="hero-orb" aria-hidden="true"></div>
-            <img
-              class="hero-mascot"
-              src="assets/images/webo-standing-smiling.png"
-              alt="Wealthbot AI Assistant - Automated Portfolio Management Robot"
-              width="640"
-              height="640"
-              decoding="async"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="platform" class="section services" aria-label="Platform Features">
-        <div class="container">
-          <h2 class="section-title reveal">Complete Portfolio Management Platform</h2>
-          <p class="section-subtitle reveal">Enterprise-grade wealth management for modern RIAs</p>
-          <div class="card-grid">
-            <article class="card reveal">
-              <img src="assets/icons/coins.png" alt="" class="card-icon-float-left" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>Portfolio Template System</h3>
-              <p>Create and version risk-based templates with intelligent auto-weight distribution. Full version control tracks all changes, ensuring precise allocations and complete audit trails for compliance.</p>
-            </article>
-            <article class="card reveal">
-              <h3>Account-Centric Architecture</h3>
-              <p>Manage multiple accounts per client for different investment goals. Baseline risk profiles with account-level overrides enable personalized strategies while maintaining efficient portfolio management at scale.</p>
-            </article>
-            <article class="card reveal">
-              <img src="assets/icons/grow.png" alt="" class="card-icon-float" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>Client Management Suite</h3>
-              <p>Manage client accounts, assign portfolio templates, view real-time valuations, and trigger rebalancing. Track performance across multiple accounts with comprehensive reporting and analytics tools.</p>
-            </article>
-            <article class="card reveal">
-              <img src="assets/icons/bank.png" alt="" class="card-icon-float-bank" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>Security & Compliance</h3>
-              <p>Bank-level security with role-based access control and comprehensive audit logging. Every action is tracked, providing complete transparency and meeting regulatory requirements.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <a href="#home" class="scroll-to-top" aria-label="Scroll to top">↑</a>
-
-      <section id="solutions" class="section services" aria-label="Solutions">
-        <div class="container">
-          <h2 class="section-title reveal">Built for Your Success</h2>
-          <p class="section-subtitle reveal">Tailored solutions for every user</p>
-          <div class="card-grid">
-            <article class="card reveal">
-              <img src="assets/icons/calculator.png" alt="" class="card-icon-float-calculator" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>For RIAs</h3>
-              <p>Comprehensive dashboard with portfolio management tools, client analytics, and automated workflows. Manage custom asset classes, curate institutional securities, configure risk profiling questionnaires, and trigger rebalancing events. Scale your practice efficiently while maintaining personalized service with complete control over portfolio templates and allocation strategies.</p>
-            </article>
-            <article class="card reveal">
-              <img src="assets/icons/phone-app.png" alt="" class="card-icon-float-phone" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>For Clients</h3>
-              <p>Clear, intuitive interface for tracking investments and goals. Real-time performance metrics and transparent reporting keep you informed and confident. Access backtesting tools to understand portfolio behavior, direct messaging with your RIA, educational resources, and personalized insights that strengthen your advisory relationship and financial literacy.</p>
-            </article>
-            <article class="card reveal">
-              <img src="assets/icons/card.png" alt="" class="card-icon-float-bottom" aria-hidden="true" loading="lazy" decoding="async" />
-              <h3>For Enterprises</h3>
-              <p>White-label ready platform with multi-tenant architecture and unlimited scalability. Complete data isolation and customization options support your brand and compliance requirements.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <a href="#home" class="scroll-to-top" aria-label="Scroll to top">↑</a>
-
-      <section id="insights" class="section insights" aria-label="Insights">
-        <div class="insights-bg" aria-hidden="true"></div>
-        <div class="container">
-          <h2 class="section-title reveal">Clarity through insights</h2>
-          <div class="insights-grid">
-            <div class="insights-mascot-float reveal">
-              <img
-                src="assets/images/webo-looking-up.png"
-                alt="Wealthbot Analytics - Performance Intelligence Dashboard"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="insights-content">
-              <div class="insight-card reveal">
-                <h3>Performance Intelligence</h3>
-                <p>Monitor portfolio performance across all client accounts in real-time. Track returns, rebalancing events, and allocation changes with institutional-grade market data. Compare performance against benchmarks and peer portfolios. Generate professional reports that clients can understand and trust.</p>
-                <div class="mini-chart" role="img" aria-label="Sample performance chart">
-                  <div class="chart-points"></div>
-                </div>
-              </div>
-              <div class="insight-card reveal">
-                <h3>Smart Risk Profiling</h3>
-                <p>Intelligent questionnaires adapt to each client's unique situation. Combine standard assessments with your custom questions to build comprehensive risk profiles. Match clients to optimal portfolio templates based on their goals, timeline, and risk tolerance. Adjust strategies as life circumstances change.</p>
-              </div>
-              <div class="insight-card reveal">
-                <p class="quote-context">We help RIAs guide clients toward disciplined, goal-based investing. Your expertise combined with our automation creates lasting wealth through patience, not speculation.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <a href="#home" class="scroll-to-top" aria-label="Scroll to top">↑</a>
-
-      <section id="how" class="section how" aria-label="How it works">
-        <div class="container">
-          <h2 class="section-title reveal">How it works</h2>
-          <p class="section-subtitle reveal">A seamless journey from invitation to investment</p>
-          <ol class="steps">
-            <li class="step reveal">
-              <span class="step-num">1</span>
-              <div class="step-body">
-                <h3>RIA Onboarding & Setup</h3>
-                <p>Investment advisors receive professionally-designed portfolio templates upon registration. Customize allocations from a curated selection of institutional securities including ETFs, mutual funds, and bonds. Configure risk assessment questions to match your advisory philosophy and client base.</p>
-              </div>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">2</span>
-              <div class="step-body">
-                <h3>Client Invitation & Assessment</h3>
-                <p>Send secure invitations to clients with a personalized onboarding experience. Guide them through a comprehensive risk assessment that combines industry-standard questions with your custom insights. Smart algorithms recommend the perfect portfolio template based on their unique profile.</p>
-              </div>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">3</span>
-              <div class="step-body">
-                <h3>Portfolio Assignment & Management</h3>
-                <p>Match clients with appropriate portfolio templates based on their risk tolerance and goals. Support multiple accounts per client for different objectives - retirement planning, college savings, wealth preservation. Each account can be fine-tuned while maintaining overall portfolio consistency.</p>
-              </div>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">4</span>
-              <div class="step-body">
-                <h3>Continuous Optimization</h3>
-                <p>Monitor real-time valuations and performance metrics across all portfolios. Automatic rebalancing keeps allocations on target. Track changes with complete transparency for compliance reporting. Combine automated efficiency with your personal advisory touch for superior client outcomes.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <a href="#home" class="scroll-to-top" aria-label="Scroll to top">↑</a>
-
-      <section id="contact" class="section cta" aria-label="Get started">
-        <div class="container">
-          <div class="contact-simple reveal">
-            <h2 class="contact-header">Ready to get started? We're an email away!</h2>
-            <a href="mailto:hi@wealthbot.io" class="contact-email">
-              hi@wealthbot.io ✌️
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-float" aria-hidden="true">
-        <img
-          src="assets/images/webo-footer.png"
-          alt=""
-          decoding="async"
-          loading="lazy"
-        />
-      </div>
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <img src="assets/images/webo2-logo-300-w-t.png" alt="wealthbot.io Footer Logo" class="footer-logo" />
-          <span>wealthbot.io</span>
-        </div>
-        <nav aria-label="Footer">
-          <ul class="footer-links">
-            <li><a href="#platform">Platform</a></li>
-            <li><a href="#solutions">Solutions</a></li>
-            <li><a href="#insights">Insights</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <p class="legal">© <span id="year"></span> wealthbot.io. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <script src="script.js?v=20250914-1"></script>
-  </body>
-  </html>
-
-
+</div>
+</div>
+</footer>
+</div>
+<script src="neuron-field.js" defer></script>
+</body>
+</html>
